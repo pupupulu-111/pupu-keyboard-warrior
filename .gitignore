@@ -1,4 +1,10 @@
+# macOS and editors
 .DS_Store
+._*
+*.swp
+*~
+
+# Build products and local caches
 *.app/
 .build/
 build/
@@ -10,7 +16,13 @@ generated_images/
 *.log
 xcuserdata/
 *.xcuserstate
+# Local configuration and signing files
 .env
+.env.*
+!.env.example
+*.p8
+*.pfx
+*.provisionprofile
 *.p12
 *.mobileprovision
 
