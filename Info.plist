@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>zh_CN</string>
+    <key>CFBundleDisplayName</key>
+    <string>pupu键盘侠</string>
+    <key>CFBundleExecutable</key>
+    <string>PupuKeyboardDog</string>
+    <key>CFBundleIconFile</key>
+    <string>Dog.icns</string>
+    <key>CFBundleIdentifier</key>
+    <string>local.pupu.keyboarddog</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>pupu键盘侠</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.10.0</string>
+    <key>CFBundleVersion</key>
+    <string>16</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>14.0</string>
+    <key>LSMultipleInstancesProhibited</key>
+    <true/>
+    <key>LSUIElement</key>
+    <true/>
+    <key>NSAppleEventsUsageDescription</key>
+    <string>pupu键盘侠读取「音乐」App 的播放状态，用来显示耳机和音符。</string>
+    <key>NSAudioCaptureUsageDescription</key>
+    <string>pupu键盘侠检测 Mac 是否正在播放声音，用来显示耳机和音符。声音只用于即时判断，不会被保存。</string>
+    <key>NSCalendarsFullAccessUsageDescription</key>
+    <string>pupu键盘侠读取本机「日历」中今天至未来一周的日程，显示 DDL 列表并发出当天提醒。</string>
+    <key>NSRemindersFullAccessUsageDescription</key>
+    <string>pupu键盘侠读取本机「提醒事项」中今天至未来一周到期且未完成的项目，显示 DDL 列表并发出当天提醒。应用只读取提醒事项。</string>
+</dict>
+</plist>

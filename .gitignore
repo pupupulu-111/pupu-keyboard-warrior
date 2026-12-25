@@ -1,0 +1,23 @@
+.DS_Store
+*.app/
+.build/
+build/
+DerivedData/
+.pupu-build.*/
+library-read-*/
+generated_images/
+*.tmp
+*.log
+xcuserdata/
+*.xcuserstate
+.env
+*.p12
+*.mobileprovision
+
+# Only package the artwork used by build.sh
+/assets/*
+!/assets/小狗形象预览-扁平手绘-v2.png
+!/assets/耳机.png
+!/assets/提醒.png
+!/assets/音符1.png
+!/assets/音符2.png
