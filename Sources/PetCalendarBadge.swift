@@ -134,6 +134,7 @@ private final class ReminderButton: NSButton {
 
 private struct ReminderRecordsView: View {
     let items: [CalendarReminderWeek.Item]
+    @StateObject private var marks = DDLMarks()
 
     private var sources: [ReminderSource] {
         ReminderSource.allCases.filter { source in items.contains { $0.source == source } }
@@ -164,21 +165,26 @@ private struct ReminderRecordsView: View {
                                 .font(.headline)
                                 .accessibilityAddTraits(.isHeader)
                             ForEach(rows, id: \.id) { item in
-                                HStack(alignment: .firstTextBaseline, spacing: 12) {
-                                    Text(item.isAllDay ? "全天" : item.date.formatted(date: .omitted, time: .shortened))
-                                        .monospacedDigit()
-                                        .foregroundStyle(.secondary)
-                                        .frame(width: 67, alignment: .leading)
-                                    VStack(alignment: .leading, spacing: 3) {
-                                        Text(item.title)
-                                            .fixedSize(horizontal: false, vertical: true)
-                                        Text(item.source.appName)
-                                            .font(.caption)
+                                HStack(spacing: 8) {
+                                    HStack(alignment: .firstTextBaseline, spacing: 12) {
+                                        Text(item.isAllDay ? "全天" : item.date.formatted(date: .omitted, time: .shortened))
+                                            .monospacedDigit()
                                             .foregroundStyle(.secondary)
+                                            .frame(width: 67, alignment: .leading)
+                                        VStack(alignment: .leading, spacing: 3) {
+                                            Text(item.title)
+                                                .fixedSize(horizontal: false, vertical: true)
+                                            Text(item.source.appName)
+                                                .font(.caption)
+                                                .foregroundStyle(.secondary)
+                                        }
+                                        .frame(maxWidth: .infinity, alignment: .leading)
                                     }
-                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .accessibilityElement(children: .combine)
+                                    DogCompletionButton(title: item.title, done: marks.contains(item)) {
+                                        marks.toggle(item)
+                                    }
                                 }
-                                .accessibilityElement(children: .combine)
                                 .padding(.vertical, 8)
                                 if item.id != rows.last?.id { Divider() }
                             }
